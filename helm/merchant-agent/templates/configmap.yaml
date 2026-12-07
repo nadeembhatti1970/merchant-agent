@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "merchant-agent.fullname" . }}
+  labels:
+    {{- include "merchant-agent.labels" . | nindent 4 }}
+data:
+  MERCHANT_AGENT_MODE: {{ .Values.config.mode | quote }}
+  MERCHANT_AGENT_CURRENCY: {{ .Values.config.currency | quote }}
+  MERCHANT_AGENT_HOME_JURISDICTION: {{ .Values.config.homeJurisdiction | quote }}
+  MERCHANT_AGENT_LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+
+  MERCHANT_AGENT_DATA_DIR: "/data"
+  MERCHANT_AGENT_STATE_DIR: "/data/state"
+  MERCHANT_AGENT_OUTPUT_DIR: "/data/runs"
+
+  MERCHANT_AGENT_MIN_ROI_PERCENTAGE: {{ .Values.config.minRoiPercentage | quote }}
+  MERCHANT_AGENT_MIN_NET_PROFIT: {{ .Values.config.minNetProfit | quote }}
+  MERCHANT_AGENT_MIN_SELLER_RATING: {{ .Values.config.minSellerRating | quote }}
+  MERCHANT_AGENT_MIN_STOCK_DEPTH: {{ .Values.config.minStockDepth | quote }}
+  MERCHANT_AGENT_MAX_SOURCE_DELIVERY_DAYS: {{ .Values.config.maxSourceDeliveryDays | quote }}
+  MERCHANT_AGENT_BUDGET_PER_ORDER: {{ .Values.config.budgetPerOrder | quote }}
+  MERCHANT_AGENT_MAX_PRICE_PREMIUM: {{ .Values.config.maxPricePremium | quote }}
+  MERCHANT_AGENT_RETURN_BUFFER_RATE: {{ .Values.config.returnBufferRate | quote }}
+  MERCHANT_AGENT_MAX_SOURCE_PRICE_INCREASE: {{ .Values.config.maxSourcePriceIncrease | quote }}
+
+  MERCHANT_AGENT_LEGAL_CHECKS_ENABLED: {{ .Values.config.legalChecksEnabled | quote }}
+  MERCHANT_AGENT_ALLOW_CROSS_BORDER_SALES: {{ .Values.config.allowCrossBorderSales | quote }}
+  MERCHANT_AGENT_LEGAL_REVIEW_REQUIRED: {{ .Values.config.legalReviewRequired | quote }}
+
+  MERCHANT_AGENT_LIVE_ADAPTERS: {{ .Values.config.liveAdapters | toJson | quote }}
+  MERCHANT_AGENT_LIVE_HTTP_TIMEOUT_SECONDS: {{ .Values.config.liveHttpTimeoutSeconds | quote }}
+  {{- with .Values.config.marketProfilesFile }}
+  MERCHANT_AGENT_MARKET_PROFILES_FILE: {{ . | quote }}
+  {{- end }}
+
+  MERCHANT_AGENT_POLLER_ENABLED: {{ .Values.config.poller.enabled | quote }}
+  MERCHANT_AGENT_POLLER_INTERVAL_SECONDS: {{ .Values.config.poller.intervalSeconds | quote }}
+  MERCHANT_AGENT_POLLER_INITIAL_DELAY_SECONDS: {{ .Values.config.poller.initialDelaySeconds | quote }}
+  MERCHANT_AGENT_POLLER_LOOKBACK_MINUTES: {{ .Values.config.poller.lookbackMinutes | quote }}
+
+  MERCHANT_AGENT_APPROVAL_POLICY: {{ .Values.config.approvalPolicy | quote }}
+  MERCHANT_AGENT_AUTO_PUBLISH_LIMIT: {{ .Values.config.autoPublishLimit | quote }}
+  MERCHANT_AGENT_AUTO_PURCHASE_LIMIT: {{ .Values.config.autoPurchaseLimit | quote }}
+
+  MERCHANT_AGENT_SCHEDULER_ENABLED: {{ .Values.config.scheduler.enabled | quote }}
+  MERCHANT_AGENT_SCHEDULER_INTERVAL_SECONDS: {{ .Values.config.scheduler.intervalSeconds | quote }}
+  MERCHANT_AGENT_SCHEDULER_INITIAL_DELAY_SECONDS: {{ .Values.config.scheduler.initialDelaySeconds | quote }}
+  MERCHANT_AGENT_SCHEDULER_ORDER_COUNT: {{ .Values.config.scheduler.orderCount | quote }}
+  MERCHANT_AGENT_SCHEDULER_SCENARIO: {{ .Values.config.scheduler.scenario | quote }}
+  MERCHANT_AGENT_SCHEDULER_REGIONS: {{ .Values.config.scheduler.regions | toJson | quote }}
+  MERCHANT_AGENT_SCHEDULER_CATEGORIES: {{ .Values.config.scheduler.categories | toJson | quote }}
+
+  MERCHANT_AGENT_API_CORS_ORIGINS: {{ .Values.config.api.corsOrigins | toJson | quote }}
+
+  MERCHANT_AGENT_COPYWRITER_BACKEND: {{ .Values.config.copywriterBackend | quote }}
+  MERCHANT_AGENT_OPENROUTER_BASE_URL: {{ .Values.openrouter.baseUrl | quote }}
+  MERCHANT_AGENT_OPENROUTER_MODEL: {{ .Values.openrouter.model | quote }}
+  MERCHANT_AGENT_OPENROUTER_APP_NAME: {{ .Values.openrouter.appName | quote }}
+  MERCHANT_AGENT_OPENROUTER_SITE_URL: {{ .Values.openrouter.siteUrl | quote }}
+  MERCHANT_AGENT_OPENROUTER_MAX_TOKENS: {{ .Values.openrouter.maxTokens | quote }}
+  MERCHANT_AGENT_OPENROUTER_TEMPERATURE: {{ .Values.openrouter.temperature | quote }}
+  MERCHANT_AGENT_OPENROUTER_TIMEOUT_SECONDS: {{ .Values.openrouter.timeoutSeconds | quote }}
+
+  {{- range $key, $value := .Values.config.extraEnv }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}

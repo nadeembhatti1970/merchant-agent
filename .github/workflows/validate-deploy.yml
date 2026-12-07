@@ -1,0 +1,36 @@
+name: Validate deployment
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "helm/merchant-agent/**"
+      - ".github/workflows/*.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - name: Lint and render chart
+        run: |
+          helm lint ./helm/merchant-agent
+          helm template test ./helm/merchant-agent > /dev/null
+          helm template test ./helm/merchant-agent \
+            --set config.copywriterBackend=openrouter \
+            --set secrets.existingSecret=merchant-agent-secrets > /dev/null
+          helm template test ./helm/merchant-agent \
+            --set ingress.enabled=true \
+            --set config.scheduler.enabled=false > /dev/null
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image without publishing
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha

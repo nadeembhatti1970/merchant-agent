@@ -1,0 +1,425 @@
+{
+  "notice": "Official API research manifest. Endpoint paths, auth flows and required field names were checked against the official developer documentation linked per marketplace. Items marked vendor_access_required or pending need partner approval or a docs review before implementation. This file is configuration metadata, not a substitute for current vendor docs or sandbox testing.",
+  "checked_at": "2026-12-07",
+  "marketplaces": {
+    "ebay": {
+      "docs_url": "https://developer.ebay.com/api-docs/sell/inventory/overview.html",
+      "base_url": "https://api.ebay.com",
+      "auth": {
+        "type": "oauth2_refresh_token",
+        "token_url": "https://api.ebay.com/identity/v1/oauth2/token",
+        "credential_fields": ["client_id", "client_secret", "refresh_token"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/buy/browse/v1/item_summary/search",
+          "required_query": ["q"],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/sell/inventory/v1/offer",
+          "required_query": [],
+          "required_body": [
+            "sku",
+            "marketplaceId",
+            "format",
+            "availableQuantity",
+            "categoryId",
+            "listingDescription",
+            "merchantLocationKey",
+            "pricingSummary.price",
+            "listingDuration",
+            "listingPolicies.paymentPolicyId",
+            "listingPolicies.fulfillmentPolicyId",
+            "listingPolicies.returnPolicyId"
+          ],
+          "notes": "Create the inventory item first at PUT /sell/inventory/v1/inventory_item/{sku}; then createOffer and POST /sell/inventory/v1/offer/{offerId}/publish."
+        },
+        "update_listing": {
+          "method": "PUT",
+          "path": "/sell/inventory/v1/offer/{offerId}",
+          "required_query": [],
+          "required_body": ["sku", "marketplaceId", "format"]
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/sell/fulfillment/v1/order",
+          "required_query": [],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/sell/fulfillment/v1/order/{orderId}/shipping_fulfillment",
+          "required_query": [],
+          "required_body": ["trackingNumber", "shippingCarrierCode", "lineItems"]
+        }
+      },
+      "verification": "official_docs"
+    },
+    "amazon": {
+      "docs_url": "https://developer-docs.amazon.com/sp-api/reference/putlistingsitem",
+      "base_url": "https://sellingpartnerapi-eu.amazon.com",
+      "auth": {
+        "type": "lwa_sigv4",
+        "token_url": "https://api.amazon.com/auth/o2/token",
+        "credential_fields": [
+          "lwa_client_id",
+          "lwa_client_secret",
+          "refresh_token",
+          "seller_id",
+          "aws_access_key_id",
+          "aws_secret_access_key",
+          "aws_region"
+        ]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/catalog/2022-04-01/items",
+          "required_query": ["marketplaceIds", "identifiers"],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "PUT",
+          "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+          "required_query": ["marketplaceIds"],
+          "required_body": ["productType", "requirements", "attributes"],
+          "notes": "attributes and productType must be validated against the Product Type Definitions API schema for the category."
+        },
+        "update_listing": {
+          "method": "PATCH",
+          "path": "/listings/2021-08-01/items/{sellerId}/{sku}",
+          "required_query": ["marketplaceIds"],
+          "required_body": ["productType", "patches"]
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/orders/v0/orders",
+          "required_query": ["MarketplaceIds"],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/mfn/v0/shipments",
+          "required_query": [],
+          "required_body": ["ShipmentRequestDetails", "ShippingServiceId"],
+          "notes": "Verify the current Merchant Fulfillment v0 shipment request schema for the destination marketplace."
+        }
+      },
+      "verification": "official_docs"
+    },
+    "aliexpress": {
+      "docs_url": "https://openservice.aliexpress.com/doc/api.htm",
+      "base_url": "https://api-sg.aliexpress.com/sync",
+      "auth": {
+        "type": "hmac_md5",
+        "token_url": "https://api-sg.aliexpress.com/oauth/token",
+        "credential_fields": ["app_key", "app_secret", "access_token"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "POST",
+          "path": "/sync",
+          "required_query": [],
+          "required_body": ["method", "app_key", "timestamp", "sign_method", "sign", "format", "v", "product_id"],
+          "notes": "Method is an AliExpress Open Platform method such as aliexpress.ds.product.get; signing is HMAC-MD5 over sorted parameters."
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/sync",
+          "required_query": [],
+          "required_body": ["method", "app_key", "timestamp", "sign_method", "sign", "format", "v", "access_token"],
+          "notes": "Method-specific product/listing fields must be taken from the current AliExpress DS seller documentation."
+        },
+        "orders": {
+          "method": "POST",
+          "path": "/sync",
+          "required_query": [],
+          "required_body": ["method", "app_key", "timestamp", "sign_method", "sign", "format", "v", "access_token"],
+          "notes": "Order methods and required fields depend on the approved DS/seller API product."
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/sync",
+          "required_query": [],
+          "required_body": ["method", "app_key", "timestamp", "sign_method", "sign", "format", "v", "access_token"],
+          "notes": "Confirm the fulfillment method and carrier/service identifiers in the current DS API docs."
+        }
+      },
+      "verification": "pending"
+    },
+    "onbuy": {
+      "docs_url": "https://docs.api.onbuy.com/",
+      "base_url": "https://api.onbuy.com/v2",
+      "auth": {
+        "type": "api_key_token",
+        "token_url": "https://api.onbuy.com/v2/auth/request-token",
+        "credential_fields": ["api_key", "api_secret"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/products",
+          "required_query": ["site_id"],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/listings",
+          "required_query": [],
+          "required_body": ["site_id", "listings[].opc", "listings[].sku", "listings[].condition", "listings[].price", "listings[].stock"],
+          "notes": "Products must exist first: POST /products with site_id, category_id, product_name, brand_name, description, default_image, product_codes and listings[]. {sku,price,stock,delivery_template_id}."
+        },
+        "update_listing": {
+          "method": "PUT",
+          "path": "/listings/by-sku",
+          "required_query": [],
+          "required_body": ["site_id", "listings[].sku", "listings[].price", "listings[].stock"]
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/orders",
+          "required_query": ["site_id"],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "PUT",
+          "path": "/dispatches/tracking",
+          "required_query": [],
+          "required_body": ["site_id", "dispatches[].dispatch_id", "dispatches[].onbuy_carrier_code", "dispatches[].tracking_number"]
+        }
+      },
+      "verification": "official_docs"
+    },
+    "etsy": {
+      "docs_url": "https://developers.etsy.com/documentation/reference",
+      "base_url": "https://openapi.etsy.com/v3/application",
+      "auth": {
+        "type": "oauth2",
+        "token_url": "https://api.etsy.com/v3/public/oauth/token",
+        "credential_fields": ["keystring", "shared_secret", "refresh_token", "shop_id"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/shops/{shop_id}/listings/active",
+          "required_query": ["shop_id"],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/shops/{shop_id}/listings",
+          "required_query": ["shop_id"],
+          "required_body": ["quantity", "title", "description", "price", "who_made", "when_made", "taxonomy_id", "type", "shipping_profile_id"],
+          "notes": "Listings are form-urlencoded. shipping_profile_id is required for physical listings; add EU GPSR fields where applicable."
+        },
+        "update_listing": {
+          "method": "PATCH",
+          "path": "/shops/{shop_id}/listings/{listing_id}",
+          "required_query": ["shop_id", "listing_id"],
+          "required_body": []
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/shops/{shop_id}/receipts",
+          "required_query": ["shop_id"],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/shops/{shop_id}/receipts/{receipt_id}/tracking",
+          "required_query": ["shop_id", "receipt_id"],
+          "required_body": ["tracking_code", "carrier_name"],
+          "notes": "Verify the current Etsy receipt tracking operation and carrier enum in the official reference."
+        }
+      },
+      "verification": "official_docs"
+    },
+    "stockx": {
+      "docs_url": "https://developer.stockx.com/portal/api-reference",
+      "base_url": "https://api.stockx.com/v2",
+      "auth": {
+        "type": "oauth2_api_key",
+        "token_url": "https://accounts.stockx.com/oauth/token",
+        "credential_fields": ["api_key", "api_secret"]
+      },
+      "operations": {
+        "publish_listing": {
+          "method": "POST",
+          "path": "/selling/listings",
+          "required_query": [],
+          "required_body": [],
+          "notes": "The public API reference requires an approved StockX developer account. Listing body fields and operations must be read from the current v2 reference."
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/selling/orders",
+          "required_query": [],
+          "required_body": [],
+          "notes": "Verify order operations and scopes in the StockX developer portal; access is partner-gated."
+        }
+      },
+      "verification": "vendor_access_required"
+    },
+    "reverb": {
+      "docs_url": "https://www.reverb-api.com/docs/create-listings",
+      "base_url": "https://api.reverb.com/api",
+      "auth": {
+        "type": "personal_access_token",
+        "token_url": "",
+        "credential_fields": ["access_token"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/listings",
+          "required_query": [],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/listings",
+          "required_query": [],
+          "required_body": ["make", "model", "categories[].uuid", "condition.uuid", "description", "price.amount", "price.currency", "title", "sku", "has_inventory", "inventory"],
+          "notes": "Use application/hal+json and Accept-Version: 3.0. Provide shipping_profile_id or shipping.rates; photos are required in practice."
+        },
+        "update_listing": {
+          "method": "PUT",
+          "path": "/listings/{listing_id}",
+          "required_query": ["listing_id"],
+          "required_body": []
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/my/orders",
+          "required_query": [],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/orders/{order_id}/ship",
+          "required_query": ["order_id"],
+          "required_body": ["tracking_number", "carrier"],
+          "notes": "Verify the current Reverb shipment endpoint and carrier names before use."
+        }
+      },
+      "verification": "official_docs"
+    },
+    "mercadolibre": {
+      "docs_url": "https://developers.mercadolibre.com/en_us/items-and-searches",
+      "base_url": "https://api.mercadolibre.com",
+      "auth": {
+        "type": "oauth2",
+        "token_url": "https://api.mercadolibre.com/oauth/token",
+        "credential_fields": ["client_id", "client_secret", "refresh_token"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/sites/{site_id}/search",
+          "required_query": ["q"],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/items",
+          "required_query": [],
+          "required_body": ["title", "category_id", "price", "currency_id", "available_quantity", "buying_mode", "condition", "listing_type_id", "pictures"],
+          "notes": "Category attributes and sale terms may be mandatory; validate against /categories/{category_id}/attributes."
+        },
+        "update_listing": {
+          "method": "PUT",
+          "path": "/items/{item_id}",
+          "required_query": ["item_id"],
+          "required_body": []
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/orders/search",
+          "required_query": ["seller"],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/shipments/{shipment_id}/tracking",
+          "required_query": ["shipment_id"],
+          "required_body": ["tracking_number", "carrier"],
+          "notes": "Verify shipment tracking and carrier schema for the destination site."
+        }
+      },
+      "verification": "official_docs"
+    },
+    "rakuten": {
+      "docs_url": "https://webservice.faq.rakuten.net/hc/en-us/articles/37599235125913-I-would-like-to-know-about-the-API-related-to-RMS",
+      "base_url": "https://api.rms.rakuten.com",
+      "auth": {
+        "type": "esa",
+        "token_url": "",
+        "credential_fields": ["service_secret", "license_key"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/es/2.0/item/search",
+          "required_query": [],
+          "required_body": [],
+          "notes": "RMS WEB SERVICE access requires a Rakuten Ichiba shop agreement and ESA authorization header Base64(serviceSecret:licenseKey)."
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/es/2.0/order/search",
+          "required_query": [],
+          "required_body": [],
+          "notes": "RMS order/inventory endpoints and field names must be verified in the RMS WEB SERVICE manual supplied to contracted shops."
+        }
+      },
+      "verification": "vendor_access_required"
+    },
+    "allegro": {
+      "docs_url": "https://developer.allegro.pl/documentation",
+      "base_url": "https://api.allegro.pl",
+      "auth": {
+        "type": "oauth2",
+        "token_url": "https://allegro.pl/auth/oauth/token",
+        "credential_fields": ["client_id", "client_secret", "refresh_token"]
+      },
+      "operations": {
+        "search_products": {
+          "method": "GET",
+          "path": "/sale/products",
+          "required_query": [],
+          "required_body": []
+        },
+        "publish_listing": {
+          "method": "POST",
+          "path": "/sale/offers",
+          "required_query": [],
+          "required_body": ["name", "category.id", "productSet", "sellingMode.price", "stock", "publication.status"],
+          "notes": "Use application/vnd.allegro.public.v1+json and the current offer schema; some categories require product parameters."
+        },
+        "update_listing": {
+          "method": "PATCH",
+          "path": "/sale/offers/{offer_id}",
+          "required_query": ["offer_id"],
+          "required_body": []
+        },
+        "orders": {
+          "method": "GET",
+          "path": "/order/checkout-forms",
+          "required_query": [],
+          "required_body": []
+        },
+        "upload_tracking": {
+          "method": "POST",
+          "path": "/order/checkout-forms/{order_id}/shipments",
+          "required_query": ["order_id"],
+          "required_body": ["carrierId", "trackingNumber"],
+          "notes": "Verify available carriers and shipment request fields in the current Allegro REST API reference."
+        }
+      },
+      "verification": "official_docs"
+    }
+  }
+}

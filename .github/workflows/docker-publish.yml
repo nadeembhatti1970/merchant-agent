@@ -1,0 +1,105 @@
+name: Publish Docker image
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "pyproject.toml"
+      - "merchant_agent/**"
+      - ".github/workflows/docker-publish.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Create image tags and labels
+        id: metadata
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ secrets.DOCKERHUB_USERNAME }}/merchant-agent
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=long
+
+      - name: Calculate release version
+        id: release
+        run: |
+          chart_version="$(sed -n 's/^version: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\}$/\1/p' helm/merchant-agent/Chart.yaml)"
+          if [[ ! "$chart_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Unsupported Helm chart version: ${chart_version:-missing}" >&2
+            exit 1
+          fi
+
+          IFS=. read -r major minor patch <<< "$chart_version"
+          echo "version=$major.$minor.$((patch + 1))" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.metadata.outputs.tags }}
+          labels: ${{ steps.metadata.outputs.labels }}
+          build-args: |
+            APP_VERSION=${{ steps.release.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Update Helm chart image tag and version
+        env:
+          IMAGE_TAG: sha-${{ github.sha }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          chart_file=helm/merchant-agent/Chart.yaml
+          values_file=helm/merchant-agent/values.yaml
+
+          sed -i "s|^  repository: .*|  repository: $DOCKERHUB_USERNAME/merchant-agent|" "$values_file"
+          sed -i "s/^  tag: .*/  tag: $IMAGE_TAG/" "$values_file"
+          sed -i "s/^version: .*/version: $RELEASE_VERSION/" "$chart_file"
+          sed -i "s/^appVersion: .*/appVersion: \"$RELEASE_VERSION\"/" "$chart_file"
+
+      - name: Commit chart update
+        env:
+          IMAGE_TAG: sha-${{ github.sha }}
+          CHART_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add helm/merchant-agent/values.yaml helm/merchant-agent/Chart.yaml
+          git commit -m "chore(helm): publish image $IMAGE_TAG as chart $CHART_VERSION"
+          # Another bot commit (e.g. a chart bump) may have landed since checkout.
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((attempt * 3))
+          done
+          exit 1
+
+      - name: Dispatch Helm chart publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run helm-publish.yml --ref main

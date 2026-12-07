@@ -1,0 +1,57 @@
+merchant-agent {{ .Chart.Version }} is installed in namespace {{ .Release.Namespace }}.
+
+The API pod also runs the autonomous scheduler:
+  scheduler.enabled: {{ .Values.config.scheduler.enabled }}
+  interval:          {{ .Values.config.scheduler.intervalSeconds }}s
+  scenario:          {{ .Values.config.scheduler.scenario }}
+  order count:       {{ .Values.config.scheduler.orderCount }}
+
+Service:
+  kubectl -n {{ .Release.Namespace }} get svc {{ include "merchant-agent.fullname" . }}
+
+Port-forward:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "merchant-agent.fullname" . }} 8080:{{ .Values.service.port }}
+
+Health and API docs:
+  curl http://127.0.0.1:8080/healthz
+  curl http://127.0.0.1:8080/readyz
+  open http://127.0.0.1:8080/docs
+
+Agent endpoints:
+  POST /api/v1/agents/market-scout/discover
+  POST /api/v1/agents/merchandiser/dossier
+  POST /api/v1/agents/vendor/publish
+  POST /api/v1/agents/vendor/order
+  POST /api/v1/agents/buyer/fulfill
+  POST /api/v1/pipeline/run
+  GET  /api/v1/runs/latest
+  GET  /api/v1/status
+
+Secrets:
+{{- if .Values.secrets.existingSecret }}
+  Using existing Secret "{{ .Values.secrets.existingSecret }}".
+  Set MERCHANT_AGENT_API_TOKEN to require a bearer token on /api/v1.
+{{- else }}
+  No Secret configured: the API is unauthenticated and only simulation data is used.
+{{- end }}
+
+OpenRouter:
+{{- if eq .Values.config.copywriterBackend "openrouter" }}
+  Enabled with model {{ .Values.openrouter.model }}.
+{{- else }}
+  Disabled; deterministic template copy is used.
+{{- end }}
+
+Persistence: {{ if .Values.persistence.enabled }}enabled ({{ .Values.persistence.size }}){{ else }}disabled (emptyDir; state is lost with the pod){{ end }}
+
+Live rollout:
+  mode: {{ .Values.config.mode }}
+  adapters: {{ .Values.config.liveAdapters | toJson }}
+{{- if eq .Values.config.mode "live" }}
+  Live mode requires implemented adapters, a market profiles file, and live
+  credentials in the Secret. The simulation-only pipeline scheduler is disabled
+  in live mode; drive orders from marketplace webhooks.
+{{- end }}
+
+NOTE: merchant-agent has single-writer JSON state. Keep replicaCount at 1 and
+use the Recreate strategy; do not attach multiple pods to the same volume.

@@ -1,0 +1,1030 @@
+{
+  "notice": "UK-centred fictional simulation fixtures. All marketplace names, sellers, prices, fees and tracking numbers are illustrative and denominated in GBP; URLs use the reserved .invalid TLD. VAT is excluded from unit economics because consumer prices are normally VAT-inclusive and VAT is accounted for at filing. Fee schedules and legal requirements must be verified live before any deployment.",
+  "markets": [
+    {
+      "slug": "ebay",
+      "platform_name": "eBay UK",
+      "role": "Source",
+      "url": "https://ebay.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month (optional store subscription)",
+        "listing_fee": 0,
+        "commission_rate": 0.1325,
+        "payment_processing_rate": 0.029,
+        "payment_processing_fixed": 0.3,
+        "fx_spread_rate": 0.013,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": false
+      },
+      "supported_regions": [
+        "GB",
+        "DE",
+        "FR",
+        "IE",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming",
+        "apparel",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "UK resale arbitrage is permitted subject to seller-of-record rules. Retail drop-shipping from other retail sites is restricted; competitor-branded packaging and invoices must be avoided.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons",
+        "perishables"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "aliexpress",
+      "platform_name": "AliExpress",
+      "role": "Source",
+      "url": "https://aliexpress.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.05,
+        "payment_processing_rate": 0.025,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": false,
+        "seller_of_record_required": false,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "GB",
+        "DE",
+        "FR",
+        "IE",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR",
+        "USD"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "Dropshipping programmes are available, but cross-border transit is typically 15-25 days and seller-of-record obligations vary by destination.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "aerosols"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "amazon",
+      "platform_name": "Amazon UK/EU",
+      "role": "Destination",
+      "url": "https://amazon.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a339.99/month (Professional seller)",
+        "listing_fee": 0,
+        "commission_rate": 0.15,
+        "payment_processing_rate": 0.029,
+        "payment_processing_fixed": 0.3,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "GB",
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "IE",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming",
+        "apparel",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "Dropshipping is permitted only when the seller is the seller of record. UK/EU brand gating, product-safety, VAT and GPSR obligations apply.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "aerosols",
+        "weapons",
+        "medical-devices",
+        "prescription",
+        "perishables"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "onbuy",
+      "platform_name": "OnBuy",
+      "role": "Destination",
+      "url": "https://onbuy.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.12,
+        "payment_processing_rate": 0.029,
+        "payment_processing_fixed": 0.3,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "GB"
+      ],
+      "currencies": [
+        "GBP"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "UK marketplace for UK-established sellers. Seller-of-record, UK consumer-law and product-safety obligations apply; dropshipping is permitted with clear supplier disclosure.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "aerosols",
+        "weapons",
+        "perishables"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "etsy",
+      "platform_name": "Etsy",
+      "role": "Destination",
+      "url": "https://etsy.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0.2,
+        "commission_rate": 0.065,
+        "payment_processing_rate": 0.03,
+        "payment_processing_fixed": 0.25,
+        "fx_spread_rate": 0.025,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": false
+      },
+      "supported_regions": [
+        "GB",
+        "IE",
+        "DE",
+        "FR",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "handmade",
+        "vintage",
+        "craft-supplies"
+      ],
+      "dropshipping_policy_notes": "Etsy requires handmade, vintage, or craft-supply items; reselling mass-produced goods violates marketplace policy.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "stockx",
+      "platform_name": "StockX",
+      "role": "Destination",
+      "url": "https://stockx.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.09,
+        "payment_processing_rate": 0.03,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.015,
+        "supports_gift_option": false,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": false
+      },
+      "supported_regions": [
+        "GB",
+        "DE",
+        "FR"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "sneakers",
+        "streetwear",
+        "collectibles"
+      ],
+      "dropshipping_policy_notes": "Authentication-based marketplace; all items must ship to StockX for verification before release to the buyer.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons",
+        "electronics"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "reverb",
+      "platform_name": "Reverb",
+      "role": "Both",
+      "url": "https://reverb.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.05,
+        "payment_processing_rate": 0.029,
+        "payment_processing_fixed": 0.3,
+        "fx_spread_rate": 0.013,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": false
+      },
+      "supported_regions": [
+        "GB",
+        "DE",
+        "FR",
+        "IE"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "musical-instruments",
+        "audio"
+      ],
+      "dropshipping_policy_notes": "Focused on musical instruments and audio gear; dropshipping is not supported and listings must represent inventory you hold.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "mercadolibre",
+      "platform_name": "Mercado Libre",
+      "role": "Both",
+      "url": "https://mercadolibre.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.13,
+        "payment_processing_rate": 0.035,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.02,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "BR",
+        "MX",
+        "AR",
+        "CO",
+        "CL"
+      ],
+      "currencies": [
+        "BRL",
+        "MXN",
+        "ARS",
+        "CLP"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "apparel"
+      ],
+      "dropshipping_policy_notes": "Cross-border dropshipping is supported in some categories; local tax registration and import thresholds apply.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons",
+        "perishables"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "rakuten",
+      "platform_name": "Rakuten",
+      "role": "Destination",
+      "url": "https://rakuten.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month (plan dependent)",
+        "listing_fee": 0,
+        "commission_rate": 0.1,
+        "payment_processing_rate": 0.035,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.015,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "JP"
+      ],
+      "currencies": [
+        "JPY"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home"
+      ],
+      "dropshipping_policy_notes": "Seller-of-record and Japanese consumer-protection rules apply; Japanese-language listings are expected.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons"
+      ],
+      "data_source": "simulation"
+    },
+    {
+      "slug": "allegro",
+      "platform_name": "Allegro",
+      "role": "Destination",
+      "url": "https://allegro.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.08,
+        "payment_processing_rate": 0.029,
+        "payment_processing_fixed": 0.25,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": true,
+        "seller_of_record_required": true,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "PL",
+        "CZ",
+        "SK",
+        "HU"
+      ],
+      "currencies": [
+        "PLN",
+        "EUR"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming"
+      ],
+      "dropshipping_policy_notes": "Dropshipping is allowed for registered businesses; EU VAT and EPR obligations apply.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "weapons"
+      ],
+      "data_source": "simulation"
+    }
+  ],
+  "products": [
+    {
+      "sku": "SRC-1001",
+      "upc": "0194644123456",
+      "mpn": "A1289",
+      "title": "Anker 737 Power Bank 24000mAh 140W",
+      "brand": "Anker",
+      "category": "electronics",
+      "condition": "new",
+      "duty_rate": 0.035,
+      "ip_gated": false,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 89.99,
+          "shipping_cost": 0,
+          "seller_name": "TechDeals UK",
+          "seller_rating": 97.2,
+          "completed_orders": 18432,
+          "stock": 42,
+          "estimated_delivery_days": 6,
+          "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "aliexpress",
+          "price": 62.5,
+          "shipping_cost": 4.99,
+          "seller_name": "Anker Official Store",
+          "seller_rating": 96.4,
+          "completed_orders": 52000,
+          "stock": 310,
+          "estimated_delivery_days": 18,
+          "ships_from": "CN",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 149.99,
+          "monthly_sales": 320,
+          "competition_seller_count": 14,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 154.99,
+          "monthly_sales": 210,
+          "competition_seller_count": 9,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1002",
+      "upc": "027242912345",
+      "mpn": "WH1000XM4B",
+      "title": "Sony WH-1000XM4 Wireless Noise Canceling Headphones",
+      "brand": "Sony",
+      "category": "electronics",
+      "condition": "new",
+      "duty_rate": 0,
+      "ip_gated": true,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 179,
+          "shipping_cost": 12,
+          "seller_name": "Audio Outlet UK",
+          "seller_rating": 98,
+          "completed_orders": 8200,
+          "stock": 18,
+          "estimated_delivery_days": 9,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 329.99,
+          "monthly_sales": 210,
+          "competition_seller_count": 6,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 319,
+          "monthly_sales": 140,
+          "competition_seller_count": 11,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1003",
+      "upc": "0843591087654",
+      "mpn": "CH-9109011-NA",
+      "title": "Corsair K70 RGB MK.2 Mechanical Gaming Keyboard",
+      "brand": "Corsair",
+      "category": "electronics",
+      "condition": "new",
+      "duty_rate": 0.035,
+      "ip_gated": false,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 59,
+          "shipping_cost": 8.5,
+          "seller_name": "PC Parts Depot",
+          "seller_rating": 96.1,
+          "completed_orders": 3100,
+          "stock": 30,
+          "estimated_delivery_days": 8,
+          "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "aliexpress",
+          "price": 52,
+          "shipping_cost": 6,
+          "seller_name": "Corsair Distribution",
+          "seller_rating": 95.2,
+          "completed_orders": 7600,
+          "stock": 60,
+          "estimated_delivery_days": 20,
+          "ships_from": "CN",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 119.99,
+          "monthly_sales": 150,
+          "competition_seller_count": 17,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 124.99,
+          "monthly_sales": 110,
+          "competition_seller_count": 7,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1004",
+      "upc": "0193456123457",
+      "mpn": "LW5AJHS-BLK-M",
+      "title": "Lululemon Align High-Rise Pant 25 Inch Black Size M",
+      "brand": "Lululemon",
+      "category": "apparel",
+      "condition": "new",
+      "duty_rate": 0.12,
+      "ip_gated": true,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 54,
+          "shipping_cost": 5,
+          "seller_name": "Studio Resale",
+          "seller_rating": 99,
+          "completed_orders": 4400,
+          "stock": 6,
+          "estimated_delivery_days": 5,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 118,
+          "monthly_sales": 400,
+          "competition_seller_count": 22,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1005",
+      "upc": "0045496590123",
+      "mpn": "HAC-A-JAA-USZ",
+      "title": "Nintendo Switch Pro Controller",
+      "brand": "Nintendo",
+      "category": "gaming",
+      "condition": "new",
+      "duty_rate": 0,
+      "ip_gated": true,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 34,
+          "shipping_cost": 7,
+          "seller_name": "GameCycle",
+          "seller_rating": 95.4,
+          "completed_orders": 12500,
+          "stock": 55,
+          "estimated_delivery_days": 12,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 69.99,
+          "monthly_sales": 800,
+          "competition_seller_count": 25,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 69.99,
+          "monthly_sales": 500,
+          "competition_seller_count": 19,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1006",
+      "upc": "0817915020123",
+      "mpn": "Core-300-RF",
+      "title": "Levoit Core 300 Air Purifier Replacement Filter",
+      "brand": "Levoit",
+      "category": "home",
+      "condition": "new",
+      "duty_rate": 0.03,
+      "ip_gated": false,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 14.99,
+          "shipping_cost": 3.5,
+          "seller_name": "Filter Direct",
+          "seller_rating": 96.8,
+          "completed_orders": 22000,
+          "stock": 120,
+          "estimated_delivery_days": 7,
+          "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "aliexpress",
+          "price": 9.5,
+          "shipping_cost": 2.5,
+          "seller_name": "Levoit Parts Store",
+          "seller_rating": 97.1,
+          "completed_orders": 33000,
+          "stock": 500,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 32.99,
+          "monthly_sales": 260,
+          "competition_seller_count": 18,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 34.99,
+          "monthly_sales": 240,
+          "competition_seller_count": 12,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1007",
+      "upc": "0041604131234",
+      "mpn": "10-10824-063",
+      "title": "Stanley Quencher H2.0 FlowState Tumbler 40oz",
+      "brand": "Stanley",
+      "category": "home",
+      "condition": "new",
+      "duty_rate": 0.03,
+      "ip_gated": true,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 24,
+          "shipping_cost": 6,
+          "seller_name": "Drinkware Outlet",
+          "seller_rating": 97.5,
+          "completed_orders": 9100,
+          "stock": 25,
+          "estimated_delivery_days": 6,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 54.99,
+          "monthly_sales": 900,
+          "competition_seller_count": 31,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 59.99,
+          "monthly_sales": 620,
+          "competition_seller_count": 16,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1008",
+      "upc": "0885609123456",
+      "mpn": "DY-V8-BAT",
+      "title": "Dyson V8 Replacement Battery 21.6V 4000mAh",
+      "brand": "Dyson",
+      "category": "home",
+      "condition": "new",
+      "duty_rate": 0.035,
+      "ip_gated": false,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 38,
+          "shipping_cost": 9,
+          "seller_name": "Vacuum Spares Co",
+          "seller_rating": 94.2,
+          "completed_orders": 870,
+          "stock": 12,
+          "estimated_delivery_days": 10,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 74.99,
+          "monthly_sales": 90,
+          "competition_seller_count": 8,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 79.99,
+          "monthly_sales": 70,
+          "competition_seller_count": 5,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1009",
+      "upc": "0194252123459",
+      "mpn": "MLPF3J128",
+      "title": "Apple iPhone 12 64GB Unlocked",
+      "brand": "Apple",
+      "category": "electronics",
+      "condition": "refurbished",
+      "duty_rate": 0,
+      "ip_gated": false,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 210,
+          "shipping_cost": 0,
+          "seller_name": "Renewed Devices",
+          "seller_rating": 96.5,
+          "completed_orders": 5100,
+          "stock": 9,
+          "estimated_delivery_days": 7,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "onbuy",
+          "price": 299,
+          "monthly_sales": 300,
+          "competition_seller_count": 13,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1010",
+      "upc": "0810129123456",
+      "mpn": "LI-12V-100AH",
+      "title": "12V 100Ah Lithium Battery Deep Cycle",
+      "brand": "PowerCore",
+      "category": "batteries",
+      "condition": "new",
+      "duty_rate": 0.035,
+      "ip_gated": false,
+      "prohibited": true,
+      "prohibited_reason": "Lithium batteries are restricted for air and cross-border resale without hazmat certification.",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 159,
+          "shipping_cost": 25,
+          "seller_name": "PowerCore Direct",
+          "seller_rating": 97,
+          "completed_orders": 2400,
+          "stock": 40,
+          "estimated_delivery_days": 5,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "onbuy",
+          "price": 249,
+          "monthly_sales": 45,
+          "competition_seller_count": 4,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1011",
+      "upc": "0350844123456",
+      "mpn": "AVENTUS-100",
+      "title": "Creed Aventus Eau de Parfum 100ml",
+      "brand": "Creed",
+      "category": "fragrance",
+      "condition": "new",
+      "duty_rate": 0.08,
+      "ip_gated": true,
+      "prohibited": true,
+      "prohibited_reason": "Fragrances contain alcohol and are classified as hazardous for cross-border shipping.",
+      "flash_sale": false,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 195,
+          "shipping_cost": 8,
+          "seller_name": "Scent Vault",
+          "seller_rating": 98.5,
+          "completed_orders": 1900,
+          "stock": 10,
+          "estimated_delivery_days": 4,
+          "ships_from": "GB",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "onbuy",
+          "price": 299,
+          "monthly_sales": 20,
+          "competition_seller_count": 3,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "sku": "SRC-1012",
+      "upc": "0190715123458",
+      "mpn": "CP.MA.00000492",
+      "title": "DJI Mini 3 Low-Noise Propeller Set",
+      "brand": "DJI",
+      "category": "drones",
+      "condition": "new",
+      "duty_rate": 0.02,
+      "ip_gated": true,
+      "prohibited": false,
+      "prohibited_reason": "",
+      "flash_sale": true,
+      "offers": [
+        {
+          "market": "ebay",
+          "price": 12,
+          "shipping_cost": 4,
+          "seller_name": "Drone Bits",
+          "seller_rating": 98.2,
+          "completed_orders": 6700,
+          "stock": 80,
+          "estimated_delivery_days": 9,
+          "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "aliexpress",
+          "price": 6.5,
+          "shipping_cost": 3,
+          "seller_name": "DJI Accessories",
+          "seller_rating": 98.8,
+          "completed_orders": 41000,
+          "stock": 400,
+          "estimated_delivery_days": 17,
+          "ships_from": "CN",
+          "currency": "GBP"
+        }
+      ],
+      "benchmarks": [
+        {
+          "market": "amazon",
+          "price": 29.99,
+          "monthly_sales": 120,
+          "competition_seller_count": 10,
+          "condition": "new",
+          "currency": "GBP"
+        },
+        {
+          "market": "onbuy",
+          "price": 32.99,
+          "monthly_sales": 85,
+          "competition_seller_count": 6,
+          "condition": "new",
+          "currency": "GBP"
+        }
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "full_name": "Alex Morgan",
+      "address_line_1": "10 Example Street",
+      "address_line_2": "Flat 4",
+      "city": "London",
+      "state_province": "Greater London",
+      "postal_code": "SW1A 1AA",
+      "country_code": "GB",
+      "phone": "+44 20 7946 0101"
+    },
+    {
+      "full_name": "Bailey Chen",
+      "address_line_1": "250 Sample Road",
+      "address_line_2": "",
+      "city": "Manchester",
+      "state_province": "Greater Manchester",
+      "postal_code": "M1 1AE",
+      "country_code": "GB",
+      "phone": "+44 161 496 0102"
+    },
+    {
+      "full_name": "Casey Rivera",
+      "address_line_1": "42 Fixture Lane",
+      "address_line_2": "Apt 9B",
+      "city": "Bristol",
+      "state_province": "Bristol",
+      "postal_code": "BS1 4DJ",
+      "country_code": "GB",
+      "phone": "+44 117 496 0103"
+    },
+    {
+      "full_name": "Devon Patel",
+      "address_line_1": "7 Placeholder Crescent",
+      "address_line_2": "",
+      "city": "Edinburgh",
+      "state_province": "Edinburgh",
+      "postal_code": "EH1 1YZ",
+      "country_code": "GB",
+      "phone": "+44 131 496 0104"
+    }
+  ]
+}

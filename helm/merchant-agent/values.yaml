@@ -1,0 +1,170 @@
+# Default values for merchant-agent.
+#
+# The chart runs one API pod that also owns the autonomous scheduler. State is
+# single-writer (JSON files on a PVC), so replicaCount must stay at 1.
+
+replicaCount: 1
+
+image:
+  repository: nadeembhatti/merchant-agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: http
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: merchant-agent.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+config:
+  mode: simulation
+  currency: GBP
+  homeJurisdiction: GB
+  logLevel: INFO
+  # Deterministic Helm setting forwarded verbatim to the application.
+  # Must be "template" or "openrouter".
+  copywriterBackend: template
+
+  # UK-centred legal baseline. Cross-border orders require a HITL review.
+  legalChecksEnabled: true
+  allowCrossBorderSales: true
+  legalReviewRequired: true
+
+  # Merchandising thresholds
+  minRoiPercentage: "25"
+  minNetProfit: "5"
+  minSellerRating: "95"
+  minStockDepth: "5"
+  maxSourceDeliveryDays: "21"
+  budgetPerOrder: "400"
+  maxPricePremium: "0.15"
+  returnBufferRate: "0.03"
+  maxSourcePriceIncrease: "0.05"
+
+  # HITL approval policy: auto | queue | deny
+  approvalPolicy: auto
+  autoPublishLimit: "250"
+  autoPurchaseLimit: "200"
+
+  # Live rollout. Simulation ignores these. Enable only adapters you have
+  # implemented; modules use "package.module:ClassName". Live credentials belong
+  # in secrets.existingSecret (EBAY_*, AMAZON_*, ETSY_*, ALIEXPRESS_*, ...).
+  liveAdapters: []
+  marketProfilesFile: ""
+  liveHttpTimeoutSeconds: "30"
+
+  poller:
+    enabled: true
+    intervalSeconds: 60
+    initialDelaySeconds: 10
+    lookbackMinutes: 60
+
+  # 24/7 autonomous pipeline loop inside the API pod.
+  scheduler:
+    enabled: true
+    intervalSeconds: 900
+    initialDelaySeconds: 30
+    orderCount: 3
+    scenario: happy
+    regions: ["GB"]
+    categories: []
+
+  api:
+    # Empty means the API is unauthenticated. Set a bearer token in the secret
+    # as MERCHANT_AGENT_API_TOKEN to require authentication.
+    corsOrigins: []
+
+  extraEnv: {}
+  extraEnvFrom: []
+
+openrouter:
+  # Optional separate Secret for OPENROUTER_API_KEY. When empty, the chart
+  # falls back to secrets.existingSecret.
+  existingSecret: ""
+  apiKeySecretKey: OPENROUTER_API_KEY
+  baseUrl: https://openrouter.ai/api/v1
+  model: deepseek/deepseek-v4.1-flash-1017
+  appName: merchant-agent
+  siteUrl: https://github.com/nadeem-bhatti/merchant-agent
+  maxTokens: 800
+  temperature: "0.4"
+  timeoutSeconds: "30"
+
+# Existing Secret for sensitive environment variables. Expected keys:
+#   MERCHANT_AGENT_API_TOKEN   optional bearer token for /api/v1
+#   OPENROUTER_API_KEY         when config.copywriterBackend=openrouter
+#   EBAY_*, AMAZON_*, ALIEXPRESS_*, ONBUY_*, ETSY_*, STOCKX_*, REVERB_*,
+#   MERCADOLIBRE_*, RAKUTEN_*, ALLEGRO_*   live adapter credentials, if enabled
+secrets:
+  existingSecret: ""
+
+persistence:
+  enabled: true
+  size: 5Gi
+  storageClass: ""
+  existingClaim: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+probes:
+  liveness:
+    initialDelaySeconds: 15
+    periodSeconds: 20
+    timeoutSeconds: 3
+    failureThreshold: 3
+  readiness:
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  startup:
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 30
+
+terminationGracePeriodSeconds: 30
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+extraVolumes: []
+extraVolumeMounts: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
