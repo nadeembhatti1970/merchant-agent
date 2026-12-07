@@ -7,7 +7,7 @@ replicaCount: 1
 
 image:
   repository: nadeembhatti/merchant-agent
-  tag: latest
+  tag: sha-c80c0f72ddc106f9c89dfedbe1d202b23b089f2e
   pullPolicy: IfNotPresent
 
 serviceAccount:
