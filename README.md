@@ -518,10 +518,10 @@ Important chart behaviour:
   `config.scheduler.intervalSeconds` (default 15 minutes) after
   `initialDelaySeconds`.
 - `persistence.enabled=true` keeps listings, purchases, and run artifacts across
-  pod restarts. It defaults to **1Ti on the `local-path` storage class**, matching
-  the Rancher Desktop `minione-rancher` external-SSD volume used by TradingAgents
-  and kube-trader. Set `persistence.existingClaim` to reuse an existing claim or
-  `persistence.volumeName` to bind a specific 1TB PV.
+  pod restarts. It defaults to a modest **20Gi on the `local-path` storage
+  class**, using the same external-SSD-backed Rancher Desktop volume as
+  TradingAgents and kube-trader without consuming the whole disk. Size it up with
+  `persistence.size`, or bind a specific PV with `persistence.volumeName`.
 - `config.homeJurisdiction=GB` and the `config.legal*` values enable the UK
   baseline. Cross-border/regulated orders require HITL approval.
 - `config.mode=live` requires `config.liveAdapters`, `config.marketProfilesFile`
@@ -559,7 +559,8 @@ kubectl -n merchant-agent get pvc
 
 The local cluster uses Rancher Desktop’s `local-path` provisioner. Its volume
 directory is backed by the external SSD used for the other workloads. The chart
-requests `1Ti` and explicitly selects `local-path`.
+requests a realistic `20Gi` and explicitly selects `local-path`; this leaves the
+rest of the SSD available to TradingAgents, kube-trader and other data.
 
 Check the backing class and claim:
 
@@ -568,9 +569,11 @@ kubectl get storageclass local-path
 kubectl -n merchant-agent get pvc merchant-agent-data
 ```
 
-If the Rancher Desktop VM disk is still smaller than 1Ti, increase the VM disk
-in Rancher Desktop settings before installing, or bind a pre-created 1TB PV with
-`persistence.volumeName` / `persistence.existingClaim`.
+If the Rancher Desktop VM disk is smaller than the request, increase the VM disk
+in Rancher Desktop settings before installing, or bind a pre-created PV with
+`persistence.volumeName` / `persistence.existingClaim`. For a larger data
+footprint, raise `persistence.size` deliberately rather than claiming the entire
+external SSD.
 
 > A `local-path` PVC cannot be resized in place when expansion is unsupported.
 > The existing 5Gi `merchant-agent-data` claim must be recreated or migrated if

@@ -119,8 +119,10 @@ secrets:
 persistence:
   enabled: true
   # Rancher Desktop/minione-rancher local-path volume backed by the external
-  # SSD. Existing 5Gi PVCs must be recreated or migrated to use 1Ti.
-  size: 1Ti
+  # SSD. Keep the claim modest: JSON state and run artifacts are small and the
+  # rest of the SSD is shared with TradingAgents and kube-trader. Existing 5Gi
+  # PVCs must be recreated or migrated if you change the requested size.
+  size: 20Gi
   storageClass: local-path
   accessMode: ReadWriteOnce
   existingClaim: ""
