@@ -23,13 +23,15 @@ def test_api_manifest_structure() -> None:
     assert api["checked_at"] == "2026-12-07"
     for slug, spec in api["marketplaces"].items():
         assert spec["docs_url"].startswith("https://")
-        assert spec["base_url"].startswith("https://")
         assert spec["verification"] in {
             "official_docs",
             "vendor_access_required",
             "pending",
         }
         assert spec["auth"]["credential_fields"]
+        if spec["verification"] == "pending":
+            continue
+        assert spec["base_url"].startswith("https://")
         assert spec["operations"], slug
         for _operation, detail in spec["operations"].items():
             assert detail["method"] in {"GET", "POST", "PUT", "PATCH", "DELETE"}

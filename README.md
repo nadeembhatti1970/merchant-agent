@@ -106,13 +106,16 @@ using the same `listing_copy` contract.
 
 `merchant_agent/data/simulation/world.json` defines:
 
-- **10 marketplaces** (eBay UK and AliExpress as sources; Amazon UK/EU, OnBuy,
-  Etsy, StockX, Reverb, Mercado Libre, Rakuten, Allegro as destinations/both).
+- **11 marketplaces** (eBay UK, AliExpress and Temu as sources — including
+  Chinese source markets; Amazon UK/EU, OnBuy, Etsy, StockX, Reverb, Mercado
+  Libre, Rakuten, Allegro as destinations/both).
 - **12 products** with per-market offers, seller ratings, stock, transit times,
   origin countries, duty rates, brand-gating flags, and prohibited-item flags.
 - **Destination demand benchmarks** with price, monthly sales, and competition.
 - **4 fictional customer addresses** used only for simulated orders.
 
+Chinese cross-border sourcing through AliExpress and Temu is supported; imports
+are assessed for customs, origin, product safety and destination compliance.
 The top-ranked pair in the simulation is **eBay UK → OnBuy** because the
 combined policy/fee/delivery/origin score is highest. Prices and unit economics
 are denominated in **GBP**. Dossiers surface the residual source-policy risk
@@ -598,7 +601,7 @@ Recognised keys:
 
 - `MERCHANT_AGENT_API_TOKEN` (or `API_TOKEN`) – optional API bearer token
 - `OPENROUTER_API_KEY` (or `MERCHANT_AGENT_OPENROUTER_API_KEY`) – OpenRouter key
-- `EBAY_*`, `AMAZON_*`, `ALIEXPRESS_*`, `ONBUY_*`, `ETSY_*`, `STOCKX_*`,
+- `EBAY_*`, `AMAZON_*`, `ALIEXPRESS_*`, `TEMU_*`, `ONBUY_*`, `ETSY_*`, `STOCKX_*`,
   `REVERB_*`, `MERCADOLIBRE_*`, `RAKUTEN_*`, `ALLEGRO_*` – live adapter
   credentials when that adapter is enabled
 
@@ -664,7 +667,7 @@ and the adapter class together when the vendor publishes changes.
 
 ### 1. Complete the built-in adapter classes
 
-Concrete classes for all ten marketplaces are in
+Concrete classes for all eleven marketplaces are in
 [`merchant_agent/adapters/live_adapters.py`](merchant_agent/adapters/live_adapters.py).
 They already carry credential names and shared HTTP plumbing; complete the
 platform methods there:
@@ -739,6 +742,7 @@ Kubernetes Secret. CI/CD tokens remain GitHub repository secrets only.
 | eBay | `EBAY_CLIENT_ID`, `EBAY_CLIENT_SECRET`, `EBAY_REFRESH_TOKEN` |
 | Amazon SP-API | `AMAZON_LWA_CLIENT_ID`, `AMAZON_LWA_CLIENT_SECRET`, `AMAZON_REFRESH_TOKEN`, `AMAZON_SELLER_ID`, `AMAZON_AWS_ACCESS_KEY_ID`, `AMAZON_AWS_SECRET_ACCESS_KEY`, `AMAZON_AWS_REGION` |
 | AliExpress | `ALIEXPRESS_APP_KEY`, `ALIEXPRESS_APP_SECRET`, `ALIEXPRESS_ACCESS_TOKEN` |
+| Temu | `TEMU_APP_KEY`, `TEMU_APP_SECRET`, `TEMU_ACCESS_TOKEN` |
 | OnBuy | `ONBUY_API_KEY`, `ONBUY_API_SECRET` |
 | Etsy | `ETSY_KEYSTRING`, `ETSY_SHARED_SECRET`, `ETSY_REFRESH_TOKEN`, `ETSY_SHOP_ID` |
 | StockX | `STOCKX_API_KEY`, `STOCKX_API_SECRET` |
@@ -909,7 +913,7 @@ create-k8s-secret.sh     # build the Kubernetes Secret from selected .env keys
 
 ```bash
 pytest
-# 171 passed
+# 173 passed
 ```
 
 The suite covers:

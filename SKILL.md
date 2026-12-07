@@ -23,6 +23,7 @@ but cross-border trade is a gated process, not a default.
 - **United States:** US importer of record and CBP entry; state sales-tax nexus/marketplace-facilitator review; CPSC/FCC/FDA category certificates; destination returns (no UK 14-day right); US state privacy/transfer safeguards.
 - **Northern Ireland:** Windsor Framework dual-regulatory treatment; CE/UKNI and EU goods rules may apply.
 - **Everywhere else:** Obtain local tax, customs, product-safety, consumer, and data-protection advice. Unknown jurisdictions default to `Requires Review`.
+- **Chinese source markets:** AliExpress and Temu are supported sources. Check Chinese export documentation, country-of-origin, product safety and destination import formalities; imports default to `Requires Review`.
 - **Dangerous goods:** Lithium batteries, aerosols, fragrances, flammables, and other hazmat require carrier approval, UN 38.3 evidence, dangerous-goods documentation, and compliant packaging.
 
 ### Legal status lifecycle

@@ -66,7 +66,7 @@ config:
 
   # Live rollout. Simulation ignores these. Enable only adapters you have
   # implemented; modules use "package.module:ClassName". Live credentials belong
-  # in secrets.existingSecret (EBAY_*, AMAZON_*, ETSY_*, ALIEXPRESS_*, ...).
+  # in secrets.existingSecret (EBAY_*, AMAZON_*, ETSY_*, ALIEXPRESS_*, TEMU_*, ...).
   liveAdapters: []
   marketProfilesFile: ""
   liveHttpTimeoutSeconds: "30"
@@ -111,7 +111,7 @@ openrouter:
 # Existing Secret for sensitive environment variables. Expected keys:
 #   MERCHANT_AGENT_API_TOKEN   optional bearer token for /api/v1
 #   OPENROUTER_API_KEY         when config.copywriterBackend=openrouter
-#   EBAY_*, AMAZON_*, ALIEXPRESS_*, ONBUY_*, ETSY_*, STOCKX_*, REVERB_*,
+#   EBAY_*, AMAZON_*, ALIEXPRESS_*, TEMU_*, ONBUY_*, ETSY_*, STOCKX_*, REVERB_*,
 #   MERCADOLIBRE_*, RAKUTEN_*, ALLEGRO_*   live adapter credentials, if enabled
 secrets:
   existingSecret: ""

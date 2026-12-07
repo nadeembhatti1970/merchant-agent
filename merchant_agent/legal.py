@@ -146,6 +146,13 @@ PROFILES: dict[str, JurisdictionProfile] = {
         False,
         "LFPDPPP; transfer safeguards",
     ),
+    "CN": JurisdictionProfile(
+        "China",
+        "Chinese VAT/export tax treatment; destination import VAT and duty apply",
+        0,
+        False,
+        "PIPL and cross-border transfer safeguards",
+    ),
 }
 
 
@@ -306,6 +313,14 @@ class LegalChecker:
                     "Carrier/broker instruction and DDP/DAP responsibility agreed before dispatch",
                 ]
             )
+            if origin == "CN":
+                requirements.append(
+                    "Chinese source-market export documentation and supplier/product-safety evidence"
+                )
+                notes.append(
+                    "Chinese source market: verify export controls, product safety and origin "
+                    "documentation before purchasing or shipping."
+                )
             notes.append(
                 f"Source goods originate in {origin}; import formalities apply even when the "
                 f"destination is {country}."

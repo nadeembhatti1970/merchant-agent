@@ -153,6 +153,7 @@ def test_repository_profile_template_has_all_required_attributes() -> None:
     assert set(profiles) == {
         "ebay",
         "aliexpress",
+        "temu",
         "amazon",
         "onbuy",
         "etsy",
@@ -177,6 +178,7 @@ def test_all_marketplace_slugs_have_builtin_adapter_classes() -> None:
         "ebay",
         "amazon",
         "aliexpress",
+        "temu",
         "onbuy",
         "etsy",
         "stockx",

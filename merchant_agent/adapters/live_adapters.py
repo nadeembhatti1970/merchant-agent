@@ -97,6 +97,14 @@ class AliExpressAdapter(HttpLiveAdapter):
     # Implement top API signing, product search, order polling and dropshipping.
 
 
+class TemuAdapter(HttpLiveAdapter):
+    slug = "temu"
+    platform = "Temu"
+    credential_names = ("app_key", "app_secret", "access_token")
+    # Implement Temu Partner API auth, product/order polling and fulfilment
+    # against the current partner.temu.com documentation after approval.
+
+
 class OnBuyAdapter(HttpLiveAdapter):
     slug = "onbuy"
     platform = "OnBuy"
@@ -150,6 +158,7 @@ LIVE_ADAPTER_REGISTRY: dict[str, type[HttpLiveAdapter]] = {
     "ebay": EbayAdapter,
     "amazon": AmazonAdapter,
     "aliexpress": AliExpressAdapter,
+    "temu": TemuAdapter,
     "onbuy": OnBuyAdapter,
     "etsy": EtsyAdapter,
     "stockx": StockXAdapter,

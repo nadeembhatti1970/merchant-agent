@@ -185,3 +185,25 @@ def test_uk_domestic_gb_origin_has_no_customs(tmp_path: Path) -> None:
     )
     assert assessment.status == "Cleared"
     assert assessment.customs_required is False
+
+
+def test_china_source_is_allowed_and_requires_import_review(tmp_path: Path) -> None:
+    assessment = LegalChecker(_settings(tmp_path)).assess(
+        "electronics", "GB", origin_country="CN"
+    )
+    assert assessment.status == "Requires Review"
+    assert assessment.customs_required is True
+    assert any("Chinese source" in note for note in assessment.notes)
+    assert any("Chinese source-market export" in item for item in assessment.requirements)
+
+
+def test_temu_is_a_supported_chinese_source_market() -> None:
+    from merchant_agent.adapters.registry import AdapterRegistry
+    from merchant_agent.config import Settings
+
+    settings = Settings()
+    registry = AdapterRegistry(settings)
+    market = registry.market("temu")
+    assert market.is_source and not market.is_destination
+    assert market.supported_regions[0] == "CN"
+    assert "CN" in market.supported_regions

@@ -27,7 +27,7 @@ def _address() -> ShippingAddress:
 
 def test_world_loads_all_markets_and_products() -> None:
     world = SimulationWorld.load()
-    assert len(world.markets) == 10
+    assert len(world.markets) == 11
     assert len(world.products) == 12
     assert world.market("ebay").is_source
     assert world.market("onbuy").is_destination
@@ -38,7 +38,7 @@ def test_registry_lists_source_and_destination_markets(settings: Settings) -> No
     registry = AdapterRegistry(settings)
     source_slugs = {adapter.profile.slug for adapter in registry.source_markets()}
     destination_slugs = {adapter.profile.slug for adapter in registry.destination_markets()}
-    assert source_slugs == {"ebay", "aliexpress"}
+    assert source_slugs == {"ebay", "aliexpress", "temu"}
     assert destination_slugs == {"amazon", "onbuy"}
 
 

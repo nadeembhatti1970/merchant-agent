@@ -413,6 +413,54 @@
         "weapons"
       ],
       "data_source": "live"
+    },
+    {
+      "slug": "temu",
+      "platform_name": "Temu",
+      "role": "Source",
+      "url": "https://www.temu.com",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.05,
+        "payment_processing_rate": 0.025,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": false,
+        "seller_of_record_required": false,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "CN",
+        "GB",
+        "DE",
+        "FR",
+        "IE",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR",
+        "USD",
+        "CNY"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming",
+        "apparel",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "Chinese cross-border marketplace supporting direct fulfilment; long transit and destination import compliance apply. Verify seller-of-record and product-safety rules for each destination.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "aerosols",
+        "weapons",
+        "perishables"
+      ],
+      "data_source": "live"
     }
   ]
 }

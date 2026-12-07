@@ -53,6 +53,11 @@ _LIVE_CREDENTIAL_FIELDS: dict[str, dict[str, str]] = {
         "app_secret": "aliexpress_app_secret",
         "access_token": "aliexpress_access_token",
     },
+    "temu": {
+        "app_key": "temu_app_key",
+        "app_secret": "temu_app_secret",
+        "access_token": "temu_access_token",
+    },
     "onbuy": {"api_key": "onbuy_api_key", "api_secret": "onbuy_api_secret"},
     "etsy": {
         "keystring": "etsy_keystring",
@@ -172,6 +177,9 @@ class Settings(BaseSettings):
     aliexpress_app_key: SecretStr | None = _secret_field("ALIEXPRESS_APP_KEY")
     aliexpress_app_secret: SecretStr | None = _secret_field("ALIEXPRESS_APP_SECRET")
     aliexpress_access_token: SecretStr | None = _secret_field("ALIEXPRESS_ACCESS_TOKEN")
+    temu_app_key: SecretStr | None = _secret_field("TEMU_APP_KEY")
+    temu_app_secret: SecretStr | None = _secret_field("TEMU_APP_SECRET")
+    temu_access_token: SecretStr | None = _secret_field("TEMU_ACCESS_TOKEN")
     onbuy_api_key: SecretStr | None = _secret_field("ONBUY_API_KEY")
     onbuy_api_secret: SecretStr | None = _secret_field("ONBUY_API_SECRET")
     etsy_keystring: SecretStr | None = _secret_field("ETSY_KEYSTRING")

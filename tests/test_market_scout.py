@@ -7,14 +7,14 @@ def test_discovery_report_is_ranked_and_deterministic(pipeline: MerchantPipeline
     first = pipeline.discover()
     second = pipeline.discover()
     assert first.mode == "simulation"
-    assert len(first.recommended_markets) == 10
-    assert [market.rank for market in first.recommended_markets] == list(range(1, 11))
+    assert len(first.recommended_markets) == 11
+    assert [market.rank for market in first.recommended_markets] == list(range(1, 12))
     assert [market.slug for market in first.recommended_markets] == [
         market.slug for market in second.recommended_markets
     ]
     scores = [float(market.score) for market in first.recommended_markets]
     assert scores == sorted(scores, reverse=True)
-    assert len(first.market_pairs) == 4
+    assert len(first.market_pairs) == 5
     pair_scores = [float(pair.score) for pair in first.market_pairs]
     assert pair_scores == sorted(pair_scores, reverse=True)
 

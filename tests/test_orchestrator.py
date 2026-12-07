@@ -31,8 +31,8 @@ def test_full_run_writes_all_artifacts(pipeline: MerchantPipeline, tmp_path: Pat
     ):
         assert (output / name).exists(), name
 
-    assert report.metrics.markets_evaluated == 10
-    assert report.metrics.pairs_proposed == 4
+    assert report.metrics.markets_evaluated == 11
+    assert report.metrics.pairs_proposed == 5
     assert report.metrics.opportunities_found == 6
     assert report.metrics.opportunities_rejected == 5
     assert report.metrics.listings_published == 6

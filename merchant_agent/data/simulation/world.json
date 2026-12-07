@@ -88,6 +88,54 @@
       "data_source": "simulation"
     },
     {
+      "slug": "temu",
+      "platform_name": "Temu",
+      "role": "Source",
+      "url": "https://temu.simulation.invalid",
+      "fees": {
+        "subscription": "\u00a30.00/month",
+        "listing_fee": 0,
+        "commission_rate": 0.05,
+        "payment_processing_rate": 0.025,
+        "payment_processing_fixed": 0,
+        "fx_spread_rate": 0.01,
+        "supports_gift_option": false,
+        "seller_of_record_required": false,
+        "dropshipping_allowed": true
+      },
+      "supported_regions": [
+        "CN",
+        "GB",
+        "DE",
+        "FR",
+        "IE",
+        "NL"
+      ],
+      "currencies": [
+        "GBP",
+        "EUR",
+        "USD",
+        "CNY"
+      ],
+      "vat_rate": 0,
+      "category_focus": [
+        "electronics",
+        "home",
+        "gaming",
+        "apparel",
+        "drones"
+      ],
+      "dropshipping_policy_notes": "Chinese cross-border marketplace supporting direct fulfilment; long transit and destination import compliance apply. Verify seller-of-record and product-safety rules for each destination.",
+      "restricted_categories": [
+        "batteries",
+        "fragrance",
+        "aerosols",
+        "weapons",
+        "perishables"
+      ],
+      "data_source": "simulation"
+    },
+    {
       "slug": "amazon",
       "platform_name": "Amazon UK/EU",
       "role": "Destination",
@@ -453,6 +501,18 @@
           "estimated_delivery_days": 18,
           "ships_from": "CN",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 71.99,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -498,6 +558,18 @@
           "stock": 18,
           "estimated_delivery_days": 9,
           "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 143.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
           "currency": "GBP"
         }
       ],
@@ -557,6 +629,18 @@
           "estimated_delivery_days": 20,
           "ships_from": "CN",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 47.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -603,6 +687,18 @@
           "estimated_delivery_days": 5,
           "ships_from": "GB",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 43.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -640,6 +736,18 @@
           "stock": 55,
           "estimated_delivery_days": 12,
           "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 27.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
           "currency": "GBP"
         }
       ],
@@ -699,6 +807,18 @@
           "estimated_delivery_days": 16,
           "ships_from": "CN",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 11.99,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -744,6 +864,18 @@
           "stock": 25,
           "estimated_delivery_days": 6,
           "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 19.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
           "currency": "GBP"
         }
       ],
@@ -791,6 +923,18 @@
           "estimated_delivery_days": 10,
           "ships_from": "GB",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 30.4,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -837,6 +981,18 @@
           "estimated_delivery_days": 7,
           "ships_from": "GB",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 168.0,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -875,6 +1031,18 @@
           "estimated_delivery_days": 5,
           "ships_from": "GB",
           "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 127.2,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
+          "currency": "GBP"
         }
       ],
       "benchmarks": [
@@ -912,6 +1080,18 @@
           "stock": 10,
           "estimated_delivery_days": 4,
           "ships_from": "GB",
+          "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 156.0,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
+          "ships_from": "CN",
           "currency": "GBP"
         }
       ],
@@ -961,6 +1141,18 @@
           "completed_orders": 41000,
           "stock": 400,
           "estimated_delivery_days": 17,
+          "ships_from": "CN",
+          "currency": "GBP"
+        },
+        {
+          "market": "temu",
+          "price": 9.6,
+          "shipping_cost": 4.99,
+          "seller_name": "Temu Global Seller",
+          "seller_rating": 96.5,
+          "completed_orders": 20000,
+          "stock": 100,
+          "estimated_delivery_days": 16,
           "ships_from": "CN",
           "currency": "GBP"
         }
