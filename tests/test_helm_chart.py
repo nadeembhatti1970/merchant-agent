@@ -31,7 +31,7 @@ def test_default_render_includes_24_7_worker_resources() -> None:
     assert "kind: Deployment" in rendered
     assert "replicas: 1" in rendered
     assert "kind: PersistentVolumeClaim" in rendered
-    assert "storage: 20Gi" in rendered
+    assert "storage: 5Gi" in rendered
     assert 'storageClassName: "local-path"' in rendered
     assert 'MERCHANT_AGENT_SCHEDULER_ENABLED: "true"' in rendered
     assert 'MERCHANT_AGENT_HOME_JURISDICTION: "GB"' in rendered

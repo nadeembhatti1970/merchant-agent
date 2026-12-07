@@ -518,10 +518,11 @@ Important chart behaviour:
   `config.scheduler.intervalSeconds` (default 15 minutes) after
   `initialDelaySeconds`.
 - `persistence.enabled=true` keeps listings, purchases, and run artifacts across
-  pod restarts. It defaults to a modest **20Gi on the `local-path` storage
-  class**, using the same external-SSD-backed Rancher Desktop volume as
-  TradingAgents and kube-trader without consuming the whole disk. Size it up with
-  `persistence.size`, or bind a specific PV with `persistence.volumeName`.
+  pod restarts. It defaults to **5Gi on the `local-path` storage class**, using
+  the same external-SSD-backed Rancher Desktop volume as TradingAgents and
+  kube-trader. This matches the existing claim and avoids an unsupported resize.
+  Size it up only with a planned PVC migration, or bind a specific PV with
+  `persistence.volumeName`.
 - `config.homeJurisdiction=GB` and the `config.legal*` values enable the UK
   baseline. Cross-border/regulated orders require HITL approval.
 - `config.mode=live` requires `config.liveAdapters`, `config.marketProfilesFile`
@@ -559,8 +560,9 @@ kubectl -n merchant-agent get pvc
 
 The local cluster uses Rancher Desktop’s `local-path` provisioner. Its volume
 directory is backed by the external SSD used for the other workloads. The chart
-requests a realistic `20Gi` and explicitly selects `local-path`; this leaves the
-rest of the SSD available to TradingAgents, kube-trader and other data.
+requests `5Gi` and explicitly selects `local-path`; this matches the existing
+claim and leaves the rest of the SSD available to TradingAgents, kube-trader and
+other data.
 
 Check the backing class and claim:
 
@@ -569,11 +571,9 @@ kubectl get storageclass local-path
 kubectl -n merchant-agent get pvc merchant-agent-data
 ```
 
-If the Rancher Desktop VM disk is smaller than the request, increase the VM disk
-in Rancher Desktop settings before installing, or bind a pre-created PV with
-`persistence.volumeName` / `persistence.existingClaim`. For a larger data
-footprint, raise `persistence.size` deliberately rather than claiming the entire
-external SSD.
+If you need more space, plan a PVC migration rather than an in-place resize:
+`local-path` does not support expansion in this cluster. Create a new PVC, copy
+the data, and switch `persistence.existingClaim` or `persistence.volumeName`.
 
 > A `local-path` PVC cannot be resized in place when expansion is unsupported.
 > The existing 5Gi `merchant-agent-data` claim must be recreated or migrated if
