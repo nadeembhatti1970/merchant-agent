@@ -269,6 +269,25 @@ class Runtime:
                 "last_result": self.poller.last_summary if self.poller else None,
                 "note": self.poller_note,
             },
+            "purchase_controls": {
+                "enabled": self.settings.purchases_enabled,
+                "currency": self.settings.currency,
+                "initial_investment_daily_limit": str(
+                    self.settings.initial_investment_daily_limit
+                ),
+                "initial_investment_monthly_limit": str(
+                    self.settings.initial_investment_monthly_limit
+                ),
+                "revenue_daily_spend_percentage": str(
+                    self.settings.revenue_daily_spend_percentage
+                ),
+                "revenue_monthly_spend_percentage": str(
+                    self.settings.revenue_monthly_spend_percentage
+                ),
+                "max_open_exposure": str(self.settings.max_open_exposure),
+                "max_daily_purchases": self.settings.max_daily_purchases,
+                "exposure_window_days": self.settings.exposure_window_days,
+            },
             "listings": len(listings),
             "marketplaces": [
                 {

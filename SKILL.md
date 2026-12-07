@@ -337,12 +337,13 @@ but cross-border trade is a gated process, not a default.
     "tracking_number": "string",
     "tracking_url": "https://..."
   },
-  "exception_reason": "PRICE_SPIKE | OUT_OF_STOCK | ADDRESS_NOT_SUPPORTED | PAYMENT_NOT_CLEARED | APPROVAL_DENIED | LEGAL_BLOCKED | SOURCE_UNAVAILABLE | PURCHASE_LIMIT_EXCEEDED | SOURCE_ERROR | null"
+  "exception_reason": "PRICE_SPIKE | OUT_OF_STOCK | ADDRESS_NOT_SUPPORTED | PAYMENT_NOT_CLEARED | APPROVAL_DENIED | LEGAL_BLOCKED | SOURCE_UNAVAILABLE | PURCHASE_LIMIT_EXCEEDED | PURCHASES_DISABLED | CURRENCY_NOT_SUPPORTED | DAILY_PURCHASE_LIMIT | DAILY_SPEND_LIMIT | MONTHLY_SPEND_LIMIT | OPEN_EXPOSURE_LIMIT | SOURCE_ERROR | null"
 }
 ```
 
 ### Guardrails & Edge Cases
 - **Price Spike Protection:** Strictly enforce `max_buy_price`; never purchase at a loss without explicit human override.
+- **Spend Controls:** Enforce the global purchase kill switch, initial-investment daily/monthly caps, revenue-linked percentage budgets, open-exposure cap and daily purchase count before checkout. Live mode fails closed; simulation bypasses real-money controls. Block currency mismatches unless FX conversion is explicitly configured.
 - **Duplicate Order Prevention:** Maintain an idempotency log keyed by `destination_order_id`.
 - **Legal Stop:** Never ship to a sanctioned destination, a prohibited category, or an unapproved cross-border lane.
 - **Customs Evidence:** Keep commodity codes, origin, value, and tax/duty records; incorrect declarations are a legal risk, not an accounting detail.

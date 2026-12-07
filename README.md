@@ -847,6 +847,14 @@ a `.env` file (see [`.env.example`](.env.example)).
 | `MERCHANT_AGENT_MIN_STOCK_DEPTH` | `5` | Minimum source stock depth. |
 | `MERCHANT_AGENT_MAX_SOURCE_DELIVERY_DAYS` | `21` | Maximum source transit time. |
 | `MERCHANT_AGENT_BUDGET_PER_ORDER` | `400` | Maximum source spend per unit. |
+| `MERCHANT_AGENT_PURCHASES_ENABLED` | `true` | Global purchase kill switch. |
+| `MERCHANT_AGENT_INITIAL_INVESTMENT_DAILY_LIMIT` | `7` | Daily initial-capital allowance. |
+| `MERCHANT_AGENT_INITIAL_INVESTMENT_MONTHLY_LIMIT` | `50` | Monthly initial-capital allowance. |
+| `MERCHANT_AGENT_REVENUE_DAILY_SPEND_PERCENTAGE` | `50` | Daily revenue percentage. |
+| `MERCHANT_AGENT_REVENUE_MONTHLY_SPEND_PERCENTAGE` | `80` | Monthly revenue percentage. |
+| `MERCHANT_AGENT_MAX_OPEN_EXPOSURE` | `2000` | Open exposure cap. |
+| `MERCHANT_AGENT_MAX_DAILY_PURCHASES` | `50` | Daily purchase-count cap. |
+| `MERCHANT_AGENT_EXPOSURE_WINDOW_DAYS` | `30` | Exposure window in days. |
 | `MERCHANT_AGENT_MAX_PRICE_PREMIUM` | `0.15` | Maximum listing price over benchmark. |
 | `MERCHANT_AGENT_RETURN_BUFFER_RATE` | `0.03` | Return/refund risk buffer. |
 | `MERCHANT_AGENT_MAX_SOURCE_PRICE_INCREASE` | `0.05` | Tolerance used to derive `max_buy_price`. |
@@ -913,7 +921,7 @@ create-k8s-secret.sh     # build the Kubernetes Secret from selected .env keys
 
 ```bash
 pytest
-# 173 passed
+# 184 passed
 ```
 
 The suite covers:

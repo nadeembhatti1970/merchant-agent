@@ -288,6 +288,7 @@ class OrderPayload(StrictModel):
     source_url: str
     quantity: int = Field(ge=1)
     max_buy_price: Money = Field(gt=0)
+    sale_price: Money = Field(default=Decimal("0"), ge=0)
     currency: str
     product_category: str = "unknown"
     destination_jurisdiction: str = "GB"

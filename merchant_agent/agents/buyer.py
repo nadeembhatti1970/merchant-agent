@@ -17,6 +17,7 @@ from ..events import EventLog
 from ..hitl import ApprovalGate
 from ..legal import LegalChecker
 from ..marketdata import PurchaseRequest
+from ..purchase_controls import PurchaseController
 from ..schemas import (
     FulfillmentReceipt,
     OrderPayload,
@@ -44,6 +45,7 @@ class BuyerAgent(BaseAgent):
         self.gate = gate
         self.state = state
         self.legal = LegalChecker(settings)
+        self.purchase_controls = PurchaseController(settings, state)
 
     def fulfill(self, order: OrderPayload) -> FulfillmentReceipt:
         now = datetime.now(UTC)
@@ -108,6 +110,14 @@ class BuyerAgent(BaseAgent):
                 "PRICE_SPIKE",
                 f"live source total {total:.2f} exceeds max buy price "
                 f"{order.max_buy_price:.2f}",
+            )
+
+        purchase_decision = self.purchase_controls.evaluate(total, quote.currency)
+        if not purchase_decision.allowed:
+            return self._halt(
+                order,
+                purchase_decision.reason or "PURCHASE_CONTROL_BLOCKED",
+                purchase_decision.detail,
             )
 
         legal_review = (
@@ -184,6 +194,14 @@ class BuyerAgent(BaseAgent):
                 return stored.model_copy(
                     update={"idempotent_replay": True, "fulfilled_at": now}
                 )
+
+        if order.sale_price > 0:
+            self.state.record_revenue(
+                order.destination_order_id,
+                order.sale_price,
+                order.currency,
+                now,
+            )
 
         self.emit(
             "ORDER_FULFILLED",

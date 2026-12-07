@@ -39,6 +39,15 @@ data:
   MERCHANT_AGENT_POLLER_INITIAL_DELAY_SECONDS: {{ .Values.config.poller.initialDelaySeconds | quote }}
   MERCHANT_AGENT_POLLER_LOOKBACK_MINUTES: {{ .Values.config.poller.lookbackMinutes | quote }}
 
+  MERCHANT_AGENT_PURCHASES_ENABLED: {{ .Values.config.purchasesEnabled | quote }}
+  MERCHANT_AGENT_INITIAL_INVESTMENT_DAILY_LIMIT: {{ .Values.config.initialInvestmentDailyLimit | quote }}
+  MERCHANT_AGENT_INITIAL_INVESTMENT_MONTHLY_LIMIT: {{ .Values.config.initialInvestmentMonthlyLimit | quote }}
+  MERCHANT_AGENT_REVENUE_DAILY_SPEND_PERCENTAGE: {{ .Values.config.revenueDailySpendPercentage | quote }}
+  MERCHANT_AGENT_REVENUE_MONTHLY_SPEND_PERCENTAGE: {{ .Values.config.revenueMonthlySpendPercentage | quote }}
+  MERCHANT_AGENT_MAX_OPEN_EXPOSURE: {{ .Values.config.maxOpenExposure | quote }}
+  MERCHANT_AGENT_MAX_DAILY_PURCHASES: {{ .Values.config.maxDailyPurchases | quote }}
+  MERCHANT_AGENT_EXPOSURE_WINDOW_DAYS: {{ .Values.config.exposureWindowDays | quote }}
+
   MERCHANT_AGENT_APPROVAL_POLICY: {{ .Values.config.approvalPolicy | quote }}
   MERCHANT_AGENT_AUTO_PUBLISH_LIMIT: {{ .Values.config.autoPublishLimit | quote }}
   MERCHANT_AGENT_AUTO_PURCHASE_LIMIT: {{ .Values.config.autoPurchaseLimit | quote }}

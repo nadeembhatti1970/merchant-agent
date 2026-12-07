@@ -20,6 +20,7 @@ class StateStore:
         self.root.mkdir(parents=True, exist_ok=True)
         self._listings_path = self.root / "listings.json"
         self._purchases_path = self.root / "purchases.json"
+        self._revenue_path = self.root / "revenue.json"
         self._approvals_path = self.root / "approvals.json"
 
     # -- generic helpers ----------------------------------------------------
@@ -63,6 +64,32 @@ class StateStore:
         return [
             {"destination_order_id": key, **record}
             for key, record in self._read(self._purchases_path, {}).items()
+        ]
+
+    # -- booked destination revenue (for revenue-based purchase limits) ------
+    def record_revenue(
+        self,
+        destination_order_id: str,
+        amount: Any,
+        currency: str,
+        recognized_at: Any,
+    ) -> bool:
+        """Record the destination sale once; retries must not double-count."""
+        data = self._read(self._revenue_path, {})
+        if destination_order_id in data:
+            return False
+        data[destination_order_id] = {
+            "amount": amount,
+            "currency": currency,
+            "recognized_at": recognized_at,
+        }
+        self._write(self._revenue_path, data)
+        return True
+
+    def revenue(self) -> list[dict[str, Any]]:
+        return [
+            {"destination_order_id": key, **record}
+            for key, record in self._read(self._revenue_path, {}).items()
         ]
 
     def record_purchase(

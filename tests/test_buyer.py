@@ -139,3 +139,17 @@ def test_buyer_uses_live_quote_not_catalog_price(
     receipt = pipeline.buyer.fulfill(order)
     assert receipt.fulfillment_status == "SHIPPED"
     assert receipt.source_order_details.actual_total_paid == Decimal("70.00")
+
+
+def test_buyer_blocks_when_daily_spend_limit_is_exceeded(
+    pipeline, published, customer
+) -> None:
+    pipeline.settings.mode = "live"
+    pipeline.settings.initial_investment_daily_limit = Decimal("1")
+    pipeline.settings.initial_investment_monthly_limit = Decimal("1")
+    listing = _listing(published, "SRC-1001")
+    order = pipeline.vendor.capture_order(listing, "CONTROL-ORD-1", customer)
+    receipt = pipeline.buyer.fulfill(order)
+    assert receipt.fulfillment_status == "EXCEPTION_HALTED"
+    assert receipt.exception_reason == "DAILY_SPEND_LIMIT"
+    assert pipeline.state.get_purchase("CONTROL-ORD-1") is None

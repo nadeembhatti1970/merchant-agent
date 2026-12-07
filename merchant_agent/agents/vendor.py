@@ -211,6 +211,7 @@ class VendorAgent(BaseAgent):
             source_url=listing.source_url,
             quantity=quantity,
             max_buy_price=listing.max_buy_price,
+            sale_price=listing.listed_price,
             currency=listing.currency,
             product_category=listing.product_category,
             destination_jurisdiction=listing.destination_jurisdiction,

@@ -59,6 +59,16 @@ config:
   returnBufferRate: "0.03"
   maxSourcePriceIncrease: "0.05"
 
+  # Purchase spend controls (GBP)
+  purchasesEnabled: true
+  initialInvestmentDailyLimit: "7"
+  initialInvestmentMonthlyLimit: "50"
+  revenueDailySpendPercentage: "50"
+  revenueMonthlySpendPercentage: "80"
+  maxOpenExposure: "2000"
+  maxDailyPurchases: "50"
+  exposureWindowDays: "30"
+
   # HITL approval policy: auto | queue | deny
   approvalPolicy: auto
   autoPublishLimit: "250"

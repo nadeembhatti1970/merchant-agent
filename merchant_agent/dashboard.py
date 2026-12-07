@@ -55,6 +55,7 @@ class DashboardService:
             "scheduler": status.get("scheduler", {}),
             "poller": status.get("poller", {}),
             "marketplaces": status.get("marketplaces", []),
+            "purchase_controls": status.get("purchase_controls", {}),
             "listings": {
                 "total": len(listings),
                 "active": listing_counts.get("Active", 0),

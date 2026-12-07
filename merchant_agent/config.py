@@ -109,6 +109,18 @@ class Settings(BaseSettings):
     return_buffer_rate: Decimal = Field(default=Decimal("0.03"), ge=0, le=1)
     max_source_price_increase: Decimal = Field(default=Decimal("0.05"), ge=0, le=1)
 
+    # --- Purchase controls -------------------------------------------------
+    purchases_enabled: bool = True
+    # Initial capital is tightly capped until revenue starts funding purchases.
+    initial_investment_daily_limit: Decimal = Field(default=Decimal("7"), ge=0)
+    initial_investment_monthly_limit: Decimal = Field(default=Decimal("50"), ge=0)
+    # Once revenue is booked, these percentages extend the initial budget.
+    revenue_daily_spend_percentage: Decimal = Field(default=Decimal("50"), ge=0, le=100)
+    revenue_monthly_spend_percentage: Decimal = Field(default=Decimal("80"), ge=0, le=100)
+    max_open_exposure: Decimal = Field(default=Decimal("2000"), ge=0)
+    max_daily_purchases: int = Field(default=50, ge=0)
+    exposure_window_days: int = Field(default=30, ge=1)
+
     # --- Human-in-the-loop gates ------------------------------------------
     approval_policy: Literal["auto", "queue", "deny"] = "auto"
     auto_publish_limit: Decimal = Field(default=Decimal("250"), ge=0)
