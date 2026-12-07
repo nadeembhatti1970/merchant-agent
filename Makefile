@@ -1,4 +1,4 @@
-.PHONY: install test run demo serve helm-lint docker-build lint clean
+.PHONY: install test run demo serve port-forward helm-lint docker-build lint clean
 
 install:
 	python -m pip install -e ".[dev]"
@@ -14,6 +14,9 @@ demo:
 
 serve:
 	MERCHANT_AGENT_SCHEDULER_ENABLED=true merchant-agent-api
+
+port-forward:
+	kubectl -n merchant-agent port-forward svc/merchant-agent 18080:80
 
 helm-lint:
 	helm lint ./helm/merchant-agent

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>merchant-agent · Run detail</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body data-page="run">
+  <header class="topbar">
+    <a class="brand" href="/dashboard">
+      <span class="brand-mark">MA</span>
+      <span>merchant-agent</span>
+    </a>
+    <nav class="topnav">
+      <a href="/dashboard">Overview</a>
+      <a href="/docs">API docs</a>
+      <a href="/healthz">Health</a>
+    </nav>
+    <div class="top-actions">
+      <button id="tokenButton" class="button ghost" type="button">API token</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="banner" hidden></div>
+
+    <section class="page-head">
+      <div>
+        <a class="back" href="/dashboard">← Back to overview</a>
+        <p class="eyebrow">Run detail</p>
+        <h1 id="runTitle">Loading run…</h1>
+        <p id="pageSubtitle" class="subtitle"></p>
+      </div>
+      <div id="runtimeBadges" class="badge-row"></div>
+    </section>
+
+    <section id="runCards" class="cards"></section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Opportunities</p><h2>Validated products</h2></div></div>
+        <div id="opportunities"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Rejections</p><h2>Filtered out</h2></div></div>
+        <div id="rejections"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">Fulfillment</p><h2>Orders and receipts</h2></div></div>
+      <div id="orders"></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Sync</p><h2>Price &amp; stock decisions</h2></div></div>
+        <div id="syncEvents"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Audit</p><h2>Events</h2></div></div>
+        <div id="eventFeed"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span id="footerStatus"></span>
+      <span>Run artifacts and dashboard responses are PII-redacted.</span>
+    </footer>
+  </main>
+
+  <dialog id="tokenDialog" class="modal">
+    <form method="dialog" id="tokenForm">
+      <h2>API token</h2>
+      <p class="muted">Required when <code>MERCHANT_AGENT_API_TOKEN</code> is configured.</p>
+      <label class="field"><span>Bearer token</span><input id="tokenInput" type="password" autocomplete="off" placeholder="Paste token"></label>
+      <div class="modal-actions">
+        <button class="button ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="button" value="save">Save token</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>

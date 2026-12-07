@@ -369,7 +369,19 @@ curl -s localhost:8080/api/v1/agents/market-scout/discover \
   -d '{"regions":["GB"]}'
 ```
 
-### Dashboard API
+### Dashboard UI and API
+
+A browser dashboard is served at **`/dashboard`**, with per-run detail pages at
+**`/dashboard/runs/{run_id}`**. It polls the dashboard REST endpoints every ten
+seconds (toggle **Live**) and requires an API token only when
+`MERCHANT_AGENT_API_TOKEN` is configured; enter it using the **API token** button.
+
+```text
+/dashboard                 Overview: runtime, metrics, latest run, legal, runs,
+                           listings, approvals, exceptions, event feed
+/dashboard/runs/{run_id}   Detail: opportunities, legal requirements, rejections,
+                           orders/receipts, sync decisions, event audit
+```
 
 The dashboard endpoints are read-only projections over the current runtime,
 durable state, and run artifacts. They are modelled on the operational endpoints
@@ -493,8 +505,9 @@ helm upgrade --install merchant-agent ./helm/merchant-agent \
   --set config.scheduler.intervalSeconds=900
 
 # 4. Reach the agents
-kubectl -n merchant-agent port-forward svc/merchant-agent 8080:80
-curl -s localhost:8080/api/v1/status
+# 8080 is often already used by a local API; use 18080 locally
+kubectl -n merchant-agent port-forward svc/merchant-agent 18080:80
+curl -s localhost:18080/api/v1/status
 ```
 
 Important chart behaviour:
@@ -846,6 +859,7 @@ merchant_agent/
 ├── orchestrator.py      # pipeline wiring and artifact writing
 ├── api.py               # FastAPI agents API + 24/7 scheduler
 ├── dashboard.py         # read-only dashboard projections + SSE frames
+├── web/                 # dashboard.html, run.html, CSS/JS (no build step)
 ├── poller.py            # live marketplace order poller
 ├── adapters/live_adapters.py  # built-in classes for every marketplace
 ├── legal.py             # UK baseline + destination-jurisdiction legal checks
@@ -865,7 +879,7 @@ create-k8s-secret.sh     # build the Kubernetes Secret from selected .env keys
 
 ```bash
 pytest
-# 170 passed
+# 171 passed
 ```
 
 The suite covers:
@@ -885,6 +899,7 @@ The suite covers:
 - OpenRouter JSON parsing, disclosure enforcement, and error fallback
 - Live adapter loading, env credential aliases, profiles/credentials guards, and live API behaviour
 - Dashboard snapshots, run/event resources, PII redaction, auth and SSE streaming
+- Dashboard HTML summary/detail routes, static assets and UI data contracts
 - UK domestic, EU, US and sanctioned-destination legal assessments
 - Cross-border buyer review/block/deny-policy behaviour
 - Kubernetes secret script parsing, aliases, quoting, and namespace overrides

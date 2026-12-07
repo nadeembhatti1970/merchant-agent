@@ -21,12 +21,14 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any, Literal
 
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import __version__
@@ -47,6 +49,7 @@ from .schemas import (
 )
 
 logger = logging.getLogger("merchant_agent.api")
+WEB_DIR = Path(__file__).resolve().parent / "web"
 
 AGENT_CATALOG = [
     {
@@ -419,10 +422,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "readiness": "/readyz",
             "status": "/api/v1/status",
             "dashboard": "/api/v1/dashboard",
+            "dashboard_ui": "/dashboard",
             "dashboard_stream": "/api/v1/dashboard/stream",
             "agents": AGENT_CATALOG,
             "notice": "Simulation mode: no real marketplace orders are placed.",
         }
+
+    @app.get("/dashboard", include_in_schema=False)
+    async def dashboard_page() -> FileResponse:
+        return FileResponse(WEB_DIR / "dashboard.html")
+
+    @app.get("/dashboard/runs/{run_id}", include_in_schema=False)
+    async def run_page(run_id: str) -> FileResponse:
+        return FileResponse(WEB_DIR / "run.html")
+
+    app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 
     @app.get("/api/v1/agents", tags=["agents"])
     async def agents() -> dict[str, Any]:

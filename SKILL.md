@@ -36,7 +36,7 @@ but cross-border trade is a gated process, not a default.
 
 ### Runtime and deployment controls
 - The same models are served by the CLI and the FastAPI service at `/api/v1/*`; health probes are `/healthz` and `/readyz`.
-- `/api/v1/dashboard` and related run/event/legal/listing/order resources provide the live operational dashboard. `/api/v1/dashboard/stream` emits Server-Sent Events; keep dashboard payloads read-only and PII-redacted.
+- `/dashboard` provides the browser overview UI and `/dashboard/runs/{run_id}` the run detail page, backed by `/api/v1/dashboard` resources and a 10-second live refresh. `/api/v1/dashboard/stream` emits Server-Sent Events; keep dashboard payloads read-only and PII-redacted.
 - `helm/merchant-agent` runs the API and scheduler 24/7 with one single-writer pod. Configure UK/legal values via Helm values and runtime credentials via `create-k8s-secret.sh`; CI/CD tokens stay in GitHub repository secrets.
 - Optional OpenRouter copy generation must be treated as untrusted input: validate output, preserve the independent-resale disclosure, and fall back to the template on provider failure. Helm forwards the explicit `config.copywriterBackend` value; default is deterministic `template`.
 - All runtime settings live in `.env.example`; runtime credentials go to the Kubernetes Secret. Docker Hub and GitHub tokens are GitHub repository secrets for Actions only and never belong in `.env`, Helm values, or Kubernetes Secrets.

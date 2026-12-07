@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>merchant-agent · Overview</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body data-page="summary">
+  <header class="topbar">
+    <a class="brand" href="/dashboard">
+      <span class="brand-mark">MA</span>
+      <span>merchant-agent</span>
+    </a>
+    <nav class="topnav">
+      <a class="active" href="/dashboard">Overview</a>
+      <a href="/docs">API docs</a>
+      <a href="/healthz">Health</a>
+    </nav>
+    <div class="top-actions">
+      <label class="live-toggle" title="Refresh every 10 seconds">
+        <input id="liveToggle" type="checkbox" checked>
+        <span class="dot"></span> Live
+      </label>
+      <button id="tokenButton" class="button ghost" type="button">API token</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="banner" hidden></div>
+
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Operational overview</p>
+        <h1>Live dashboard</h1>
+        <p id="pageSubtitle" class="subtitle">Loading the latest simulation and runtime state…</p>
+      </div>
+      <div id="runtimeBadges" class="badge-row"></div>
+    </section>
+
+    <section id="summaryCards" class="cards" aria-label="Summary metrics"></section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Latest run</p>
+            <h2>Pipeline result</h2>
+          </div>
+          <a id="latestRunLink" class="button small" href="#">Open detail</a>
+        </div>
+        <div id="latestRun"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Compliance</p>
+            <h2>UK / cross-border legal</h2>
+          </div>
+        </div>
+        <div id="legalSummary"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2>Recent runs</h2>
+        </div>
+        <a class="button small ghost" href="/api/v1/dashboard/runs" target="_blank">JSON</a>
+      </div>
+      <div id="runsTable"></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Inventory</p>
+            <h2>Published listings</h2>
+          </div>
+        </div>
+        <div id="listingsTable"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h2>Recent events</h2>
+          </div>
+        </div>
+        <div id="eventFeed"></div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">HITL</p><h2>Approvals</h2></div></div>
+        <div id="approvals"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Exceptions</p><h2>Needs attention</h2></div></div>
+        <div id="exceptions"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span id="footerStatus">Waiting for data…</span>
+      <span>Simulation data is fictional. Verify live credentials and marketplace entitlements before trading.</span>
+    </footer>
+  </main>
+
+  <dialog id="tokenDialog" class="modal">
+    <form method="dialog" id="tokenForm">
+      <h2>API token</h2>
+      <p class="muted">Required when <code>MERCHANT_AGENT_API_TOKEN</code> is configured. It is stored in this browser only.</p>
+      <label class="field">
+        <span>Bearer token</span>
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="Paste token">
+      </label>
+      <div class="modal-actions">
+        <button class="button ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="button" value="save">Save token</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/dashboard.js" defer></script>
+</body>
+</html>

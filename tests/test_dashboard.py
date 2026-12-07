@@ -131,3 +131,27 @@ def test_dashboard_requires_api_token_when_configured(tmp_path: Path) -> None:
             == 200
         )
         assert client.get("/healthz").status_code == 200
+
+
+def test_dashboard_ui_pages_and_assets(client: TestClient) -> None:
+    overview = client.get("/dashboard")
+    assert overview.status_code == 200
+    assert "text/html" in overview.headers["content-type"]
+    assert "Live dashboard" in overview.text
+
+    detail = client.get("/dashboard/runs/test-run")
+    assert detail.status_code == 200
+    assert "Run detail" in detail.text
+
+    css = client.get("/static/dashboard.css")
+    assert css.status_code == 200
+    assert "text/css" in css.headers["content-type"]
+    assert "--accent" in css.text
+
+    js = client.get("/static/dashboard.js")
+    assert js.status_code == 200
+    assert "javascript" in js.headers["content-type"]
+    assert "/api/v1/dashboard" in js.text
+
+    root = client.get("/").json()
+    assert root["dashboard_ui"] == "/dashboard"
