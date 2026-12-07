@@ -118,9 +118,14 @@ secrets:
 
 persistence:
   enabled: true
-  size: 5Gi
-  storageClass: ""
+  # Rancher Desktop/minione-rancher local-path volume backed by the external
+  # SSD. Existing 5Gi PVCs must be recreated or migrated to use 1Ti.
+  size: 1Ti
+  storageClass: local-path
+  accessMode: ReadWriteOnce
   existingClaim: ""
+  # Optional: bind to a specific pre-created PV (for an external-SSD PV).
+  volumeName: ""
 
 resources:
   requests:

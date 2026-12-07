@@ -6,9 +6,12 @@ metadata:
   labels:
     {{- include "merchant-agent.labels" . | nindent 4 }}
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes: [{{ .Values.persistence.accessMode | quote }}]
   {{- with .Values.persistence.storageClass }}
   storageClassName: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.persistence.volumeName }}
+  volumeName: {{ . | quote }}
   {{- end }}
   resources:
     requests:

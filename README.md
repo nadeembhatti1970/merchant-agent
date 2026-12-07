@@ -518,7 +518,10 @@ Important chart behaviour:
   `config.scheduler.intervalSeconds` (default 15 minutes) after
   `initialDelaySeconds`.
 - `persistence.enabled=true` keeps listings, purchases, and run artifacts across
-  pod restarts. Set an `existingClaim` to use a managed volume.
+  pod restarts. It defaults to **1Ti on the `local-path` storage class**, matching
+  the Rancher Desktop `minione-rancher` external-SSD volume used by TradingAgents
+  and kube-trader. Set `persistence.existingClaim` to reuse an existing claim or
+  `persistence.volumeName` to bind a specific 1TB PV.
 - `config.homeJurisdiction=GB` and the `config.legal*` values enable the UK
   baseline. Cross-border/regulated orders require HITL approval.
 - `config.mode=live` requires `config.liveAdapters`, `config.marketProfilesFile`
@@ -547,7 +550,31 @@ helm upgrade --install merchant-agent ./helm/merchant-agent \
 # Ephemeral state for a demo
 helm upgrade --install merchant-agent ./helm/merchant-agent \
   --set persistence.enabled=false
+
+# Reuse the existing TradingAgents/kube-trader SSD-backed volume convention
+kubectl -n merchant-agent get pvc
 ```
+
+### Rancher Desktop / minione-rancher storage
+
+The local cluster uses Rancher Desktop’s `local-path` provisioner. Its volume
+directory is backed by the external SSD used for the other workloads. The chart
+requests `1Ti` and explicitly selects `local-path`.
+
+Check the backing class and claim:
+
+```bash
+kubectl get storageclass local-path
+kubectl -n merchant-agent get pvc merchant-agent-data
+```
+
+If the Rancher Desktop VM disk is still smaller than 1Ti, increase the VM disk
+in Rancher Desktop settings before installing, or bind a pre-created 1TB PV with
+`persistence.volumeName` / `persistence.existingClaim`.
+
+> A `local-path` PVC cannot be resized in place when expansion is unsupported.
+> The existing 5Gi `merchant-agent-data` claim must be recreated or migrated if
+> you are changing an already-deployed release.
 
 ### Generating the Kubernetes Secret
 
